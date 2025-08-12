@@ -1,0 +1,19 @@
+
+
+<div class="menu">
+  <p class="titulo">Carnet UDI</p> 
+  <button type="button" (click)="logout()"> Salir </button> 
+</div>
+
+<div *ngFor="let carnet of carnetitular" class="carnet-info">
+
+  <img *ngIf="fotografia" [src]="fotografia" alt="Foto del titular vacia" width="200"> <br>
+  <h1 class="nombre">{{ carnet.titular?.nombre }} {{ carnet.titular?.apellido }}</h1>
+  <p class="documento">{{ carnet.titular?.documento }}</p>
+  <p class="cargo">{{ carnet.titular?.cargo }}</p>
+
+</div>
+
+<app-recomendacion> </app-recomendacion>
+<app-subirfoto> </app-subirfoto>
+

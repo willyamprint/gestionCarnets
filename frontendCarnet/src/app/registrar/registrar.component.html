@@ -1,0 +1,11 @@
+
+<form class="form" [formGroup]="registroForm" (ngSubmit)="registro()">
+    <input type="text" name="name" id="name" placeholder="name" formControlName="name">
+    <input type="password" name="password" id="password" placeholder="password" formControlName="password">
+    <select formControlName="rol_id">
+        <option value="" selected>rol del usuario</option>
+        <option value="1">Administrador</option>
+        <option value="2">Soporte</option>
+    </select>
+    <button type="submit">Crear usuario</button>
+</form>

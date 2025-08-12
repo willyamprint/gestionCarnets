@@ -1,0 +1,66 @@
+.filtro-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.filtro-form label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+
+.filtro-form select {
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+.filtro-form select:focus {
+  border-color: #028cfd;
+  box-shadow: 0 0 0 3px rgba(2, 140, 253, 0.15);
+  outline: none;
+}
+
+.filtro-buttons {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.filtro-buttons button {
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.filtro-buttons button:first-child {
+  background-color: #028cfd;
+  color: white;
+}
+
+.filtro-buttons button:first-child:hover {
+  background-color: #026ed1;
+}
+
+.filtro-buttons button:last-child {
+  background-color: #ccc;
+  color: #333;
+}
+
+.filtro-buttons button:last-child:hover {
+  background-color: #b5b5b5;
+}

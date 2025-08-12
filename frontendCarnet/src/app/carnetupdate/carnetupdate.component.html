@@ -1,0 +1,82 @@
+<h2>Actualizar Carnet</h2>
+
+<form [formGroup]="carnetActualizarForm" (ngSubmit)="actualizarCarnet()">
+
+  <!-- Titular -->
+  <div>
+    <label>Nombre</label>
+    <input formControlName="nombre" id="nombre" type="text" />
+  </div>
+
+  <div>
+    <label>Apellido</label>
+    <input formControlName="apellido" id="apellido" type="text" />
+  </div>
+
+  <div>
+    <label>Documento</label>
+    <input formControlName="documento" id="documento" type="text" />
+  </div>
+
+  <div>
+    <label>Cargo</label>
+    <select formControlName="cargo" id="cargo">
+      <option value="" disabled selected> Cargo </option>
+      <option value="estudiante">Estudiante</option>
+      <option value="docente">Docente</option>
+      <option value="administrativo">Administrativo</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Celular</label>
+    <input formControlName="celular" id="celular" type="number" />
+  </div>
+
+  <div>
+    <label >Campus</label>
+    <select  id="campus_id" formControlName="campus_id">
+        <option value="" disabled selected> Campus </option>
+        <option value="1"> Bucaramanga </option>
+        <option value="2"> Barrancabermeja </option>
+        <option value="3"> San gil </option>
+      </select>
+  </div>
+
+  <div *ngIf="cargoEstudiante">
+    <label>Programa</label>
+    <select  id="programa_id" formControlName="programa_id">
+      <option value="" disabled selected> Programa </option>
+      <option value="1"> administracion de empresas </option>
+      <option value="2"> comunicacion social </option>
+      <option value="3"> criminalistica </option>
+      <option value="4"> derecho </option>
+      <option value="5"> diseño grafico </option>
+      <option value="6"> diseño industrial </option>
+      <option value="7"> ingenieria civil </option>
+      <option value="8"> ingenieria de sistemas </option>
+      <option value="9"> ingenieria electronica </option>
+      <option value="10"> ingenieria industrial </option>
+      <option value="11"> negocios internacionales </option>
+      <option value="12"> psicologia </option>
+      <option value="13"> publicidad y marketing digital </option>
+      <option value="14"> licenciatura en educacion infantil </option>
+      <option value="15"> licenciatura en literatura y lengua castellana </option>
+      <option value="16"> contaduria publica </option>
+    </select>
+  </div>
+
+  <div *ngIf="cargoEstudiante">
+    <label>Semestre</label>
+    <input formControlName="semestre" id="semestre" type="number" />
+  </div>
+
+  <!-- Carnet -->
+
+  <div>
+    <label>Última Fecha de Entrega</label>
+    <input formControlName="ultimaFechaEntrega"  id="ultimaFechaEntrega" type="date" />
+  </div>
+
+  <button type="submit" >Actualizar Carnet</button>
+</form>

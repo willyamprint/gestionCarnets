@@ -1,0 +1,55 @@
+<body >
+    <form [formGroup]="carnetForm" (ngSubmit)="agregarCarnet()">
+        <span>Titular</span> <br>
+        <input type="text" placeholder="Nombres" id="nombre" formControlName="nombre"> <br>
+        <input type="text" placeholder="Apellidos" id="apellido" formControlName="apellido"> <br>
+        <input type="number" placeholder="Documento" id="documento" formControlName="documento"> <br>
+
+        <select id="cargo" formControlName="cargo">
+            <option value="" disabled selected>Seleccione el cargo</option>
+            <option value="estudiante">Estudiante</option>
+            <option value="docente">Docente</option>
+            <option value="administrativo">Administrativo</option>
+        </select> <br>
+
+    <input type="number" placeholder="Número celular" id="celular" formControlName="celular"> <br>
+
+    <!-- Selección de campus para todos -->
+    <label for="campus_id">Campus</label>
+    <select id="campus_id" formControlName="campus_id" (change)="onCampusChange($event)">
+        <option value="">Seleccione campus</option>
+        <option *ngFor="let c of campus" [value]="c.id">{{ c.nombre }}</option>
+    </select>
+
+    <!-- Selección de programa solo para estudiantes -->
+    <div *ngIf="cargoEstudiante">
+        <label for="programa_id">Programa</label>
+        <select id="programa_id" (change)="onProgramaChange($event)">
+        <option value="">Seleccione programa</option>
+        <option *ngFor="let p of programasFiltrados" [value]="p.id">{{ p.nombre }}</option>
+        </select>
+        <input type="hidden" formControlName="campus_programa_id">
+    </div> <br>
+
+    <span>Información Carnet</span> <br>
+
+    <div *ngIf="cargoEstudiante">
+        <input type="number" placeholder="Semestre" id="semestre" formControlName="semestre">
+    </div>
+
+    <select id="razon" formControlName="razon">
+        <option value="" disabled selected>Razón</option>
+        <option value="nuevo">Nuevo</option>
+        <option value="duplicado">Duplicado</option>
+        <option value="defectuoso">Defectuoso</option>
+    </select> <br>
+
+    <span>Última fecha de entrega</span> <br>
+    <input type="date" id="ultimaFechaEntrega" formControlName="ultimaFechaEntrega"> <br>
+
+    <button type="submit">Crear carnet</button>
+  </form>
+</body>
+
+
+

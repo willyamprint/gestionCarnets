@@ -1,0 +1,35 @@
+.subirFoto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background-color: transparent;
+  flex-wrap: wrap;
+}
+
+.subirFoto input[type="file"] {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #fff;
+  font-size: 14px;
+  width: 330px;
+  cursor: pointer;
+}
+
+.subirFoto button {
+  background-color: #ffc107; /* amarillo como en la imagen */
+  color: #000;
+  border: none;
+  padding: 9px 20px;
+  font-size: 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.subirFoto button:hover {
+  background-color: #e0a800;
+}

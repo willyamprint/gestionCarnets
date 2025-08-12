@@ -1,0 +1,101 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-contenido {
+  background: white;
+  padding: 30px;
+  width: 95%;
+  max-width: 700px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  max-height: 90vh;
+  position: relative;
+}
+
+.modal-contenido h2 {
+  margin-top: 20px;
+  font-size: 22px;
+  color: #333;
+}
+
+.modal-contenido p {
+  font-size: 16px;
+  color: #555;
+}
+
+.modal-contenido ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 10px 0;
+  color: #444;
+}
+
+.imagenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0 25px 0;
+  justify-content: center;
+}
+
+.imagenes img {
+   width: 120px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  image-rendering: auto;
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+}
+
+.imagenes img:hover {
+  transform: scale(1.05);
+}
+
+/* Botón cerrar */
+.cerrar {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+  transform: translateX(310px);
+}
+
+.cerrar:hover {
+  background-color: #b71c1c;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  margin: 15px 0;
+  font-size: 15px;
+  cursor: pointer;
+    transform: translateX(620px);
+
+}
+
+button:hover {
+  background-color: #1565c0;
+}
+

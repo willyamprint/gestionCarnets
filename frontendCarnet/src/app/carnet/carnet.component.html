@@ -1,0 +1,64 @@
+
+<app-filtro 
+  [campusList]="campusList" 
+  [programaList]="programaList"
+  (filtrosCambiados)="aplicarFiltrosDesdeHijo($event)">
+</app-filtro>
+
+
+<app-buscador (buscar)="filtrarCarnets($event)" *ngIf="(rol == 'admin' || rol =='soporte')"></app-buscador> <br> <br>
+  
+
+<button class="button" *ngIf="rol == 'admin'" type="button" > <a  href="carnetstore">Agregar Carnet</a> </button>
+<!-- <button *ngIf="rol == 'estudiante'" type="button" > <a  href="subirfoto">Agregar Foto </a> </button> -->
+<div class="tableCarnets-container">
+  <table border="1" class="tableCarnets">
+
+    <thead>
+      <tr>
+          <th> id </th>
+          <th> nombre </th>
+          <th> apellido </th>
+          <th> documento </th>
+          <th> cargo </th>
+          <th> programa </th>
+          <th> campus </th>
+          <th> semestre </th>
+          <th *ngIf="rol == 'admin'"> foto </th>
+          <th> nImpreso </th>
+          <th> razon  </th>
+          <th> ultimaFechaEntrega </th>
+          <th> Estado </th>
+          <th *ngIf="rol =='admin'"> acciones </th>
+
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let Carnets of listaFiltrada">
+        <td>{{Carnets.id}}</td>
+        <td> {{Carnets.titular?.nombre}} </td>
+        <td> {{Carnets.titular?.apellido}} </td>
+        <td> {{Carnets.titular?.documento}} </td>
+        <td> {{Carnets.titular?.cargo}} </td>
+        <td> {{Carnets.titular?.campus_programa?.programa?.nombre}}</td>
+        <td> {{Carnets.titular?.campus_programa?.campus?.nombre || Carnets.titular?.campus?.nombre}}</td>
+        <td>{{Carnets.semestre}}</td>
+        <td *ngIf="rol == 'admin'"> {{Carnets.titular?.foto}} </td>
+        <td>{{Carnets.nImpreso}}</td>
+        <td>{{Carnets.razon}}</td>
+        <td>{{Carnets.ultimaFechaEntrega}}</td>
+        <td>{{Carnets.estado}}</td>
+        <td *ngIf="rol == 'admin'">
+          <a [routerLink]="['/carnetupdate', Carnets.id]">
+          <button type="button">Editar</button>
+        </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<app-excel [datos]="listaFiltrada" *ngIf="rol =='admin'"> </app-excel>
+
+
+

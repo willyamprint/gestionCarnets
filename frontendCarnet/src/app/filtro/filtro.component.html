@@ -1,0 +1,34 @@
+<div class="filtro-form">
+  <!-- Filtro por Campus -->
+  <label for="campus">Campus:</label>
+  <select id="campus" [(ngModel)]="filtros.campus_id">
+    <option [ngValue]="null">Todos</option>
+    <option *ngFor="let campus of campusList" [ngValue]="campus.id">
+      {{ campus.nombre }}
+    </option>
+  </select>
+
+  <!-- Filtro por Programa -->
+  <label for="programa">Programa:</label>
+  <select id="programa" [(ngModel)]="filtros.programa_id">
+    <option [ngValue]="null">Todos</option>
+    <option *ngFor="let programa of programaList" [ngValue]="programa.id">
+      {{ programa.nombre }}
+    </option>
+  </select>
+
+  <!-- Filtro por Cargo -->
+  <label for="cargo">Cargo:</label>
+    <select id="cargo" [(ngModel)]="filtros.cargo">
+        <option [ngValue]="null">Todos</option>
+        <option value="estudiante">Estudiante</option>
+        <option value="docente">Docente</option>
+        <option value="administrativo">Administrativo</option>
+    </select>
+    
+  <!-- Botones -->
+  <div class="filtro-buttons">
+    <button (click)="aplicar()">Aplicar filtros</button>
+    <button (click)="limpiar()">Limpiar</button>
+  </div>
+</div>

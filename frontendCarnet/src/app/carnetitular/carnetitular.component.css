@@ -1,0 +1,123 @@
+ .menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgb(7, 7, 7);
+  padding: 16px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 1px;
+}
+
+.titulo {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  padding-right: 40px;
+}
+
+.menu a{
+  margin: 0 8px;
+  font-size: 16px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.menu a:hover{
+  color: #5088ff;
+}
+
+
+.menu span {
+  color: #ffffff;
+}
+
+.menu button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #ff1717;
+  transition: background-color 0.2s ease;
+}
+
+.menu button:hover {
+  background-color: #ff0000;
+}
+
+.menu button {
+  margin: 0 8px;
+  font-size: 16px;
+  text-decoration: none;
+  background: #d60101;
+  border: none;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+
+.carnet-info {
+  margin: 20px auto;
+  padding: 20px;
+  width: fit-content;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 18px;
+  background-color: hsl(195, 29%, 95%);
+}
+
+.nombre {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cargo {
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 5px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.documento {
+  font-size: 14px;
+  color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+.button1 {
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.button1:hover {
+  background-color: #f89008;
+}
+
+
+.button1 {
+  display: block;
+  margin: 0 auto; /* centrado horizontal */
+  font-size: 16px;
+  text-decoration: none;
+  background: #f0b000;
+  border: none;
+  color: #050000;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transform: translateX(3px);
+}
+
+

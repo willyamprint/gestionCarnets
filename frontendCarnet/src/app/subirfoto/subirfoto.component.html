@@ -1,0 +1,8 @@
+
+
+<form class="subirFoto" [formGroup]="subirFotoForm" (ngSubmit)="onSubmit()">
+  <input type="file" formControlName="foto" id="foto" (change)="onFileSelected($event)" accept="image/*" required>
+  <br><br>
+  <button type="submit">Subir Foto</button>
+</form>
+

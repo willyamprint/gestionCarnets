@@ -1,0 +1,78 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f4f4f4);
+  padding: 20px;
+}
+
+form {
+  max-width: 500px;
+  margin: auto;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+form:hover {
+  transform: translateY(-2px);
+}
+
+form span {
+  display: block;
+  font-weight: 700;
+  color: #000000;
+  font-size: 19px;
+  margin: 15px 0 8px;
+}
+
+form label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 10px 14px;
+  margin-top: 5px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background-color: #fafafa;
+  font-size: 15px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+form input:focus,
+form select:focus {
+  border-color: #028cfd;
+  box-shadow: 0 0 6px rgba(2, 140, 253, 0.3);
+  background-color: #ffffff;
+  outline: none;
+}
+
+form button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 12px;
+  font-size: 16px;
+  background: linear-gradient(135deg, #028cfd, #026dc0);
+  color: #fff;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+form button:hover {
+  background: linear-gradient(135deg, #026dc0, #028cfd);
+  transform: translateY(-2px);
+}
+
+form button:active {
+  transform: translateY(0);
+}

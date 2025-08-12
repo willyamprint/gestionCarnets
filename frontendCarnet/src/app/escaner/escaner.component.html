@@ -1,0 +1,22 @@
+<div class="form">
+  <h2>Escaneo de Carnet</h2>
+
+  <input 
+    type="text" 
+    placeholder="Escanee el carnet o escriba el documento"
+    [(ngModel)]="documento"
+    (keyup.enter)="buscarTitular()"
+  />
+
+  <button (click)="buscarTitular()">Buscar</button>
+
+  <div *ngIf="titular">
+    <p><strong>Documento:</strong> {{ titular.documento }}</p>
+    <p><strong>Nombre:</strong> {{ titular.nombre }} {{ titular.apellido }}</p>
+    <p><strong>Estado:</strong> {{ titular.estado_carnet }}</p>
+
+    <button (click)="marcarImpreso()">Marcar como Impreso</button>
+  </div>
+
+  <p *ngIf="mensaje">{{ mensaje }}</p>
+</div>

@@ -1,0 +1,35 @@
+<button (click)="abrirModal()">Ver Recomendaciones</button>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="modalAbierto" (click)="cerrarModal()">
+  <div class="modal-contenido" (click)="$event.stopPropagation()">
+
+    <h2>Tipo de imagenes recomendadas</h2>
+    <ul>
+      <li>Foto reciente y con buena iluminación.</li>
+      <li>Fondo unicolor</li>
+      <li>Sin gafas oscuras ni gorros.</li>
+      <li>Foto tipo documento: 3x4 cm</li>
+    </ul>
+
+    <div class="imagenes">
+      <img src="assets/passport.jpg">
+      <img src="assets/passport2.jpg">
+      <img src="assets/passport3.jpg">
+    </div>
+
+    <h2>Tipo de imagenes NO recomendadas</h2>
+    <ul>
+        <li>Fotos de perfil</li>
+        <li>Poca iluminación</li>
+    </ul>
+
+    <div class="imagenes">
+        <img src="assets/profile.jpg">
+        <img src="assets/profile2.jpg">
+        <img src="assets/profile3.jpg">
+    </div>
+
+    <button class="cerrar" (click)="cerrarModal()">Cerrar</button>
+  </div>
+</div>

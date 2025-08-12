@@ -1,0 +1,47 @@
+
+<!-- <img class="img-fluid rounded mb-2" width="30%" src="assets/logo-udi-web.png" alt="..."> -->
+
+<div class="logo-udi-css">
+  <div class="udi-left">
+    <span class="u">U</span>
+    <span class="d">D</span>
+    <span class="i-box">
+      <span class="cuadro"></span>
+      <span class="i">I</span>
+    </span>
+  </div>
+  <div class="udi-right">
+    <div>UNIVERSIDAD</div>
+    <div>DE INVESTIGACIÓN</div>
+    <div>Y DESARROLLO</div>
+  </div>
+</div>
+<div class="texto">
+  <p> Por favor ingrese sus datos</p>
+</div>
+<select [(ngModel)]="selectedOption">
+  <option value="">Seleccione el tipo de Rol </option>
+  <option value="admin" title="Administrador, Soporte"> Administrador </option>
+  <option value="administrativo" title="Administrativos"> Administrativo de la universidad </option>
+  <option value="docente" title="Docentes"> Docente </option>
+  <option value="estudiante" title="Estudiantes"> Estudiante </option>
+</select>
+
+<form  *ngIf="selectedOption == 'admin'" class="form" [formGroup]="loginForm" (ngSubmit)="login()">
+    <input class="input" formControlName="name" type="name" placeholder="name" required/> 
+
+    <input class="input" formControlName="password" type="password" placeholder="password" required/>
+
+    <button class="button" type="submit"> Iniciar sesión  </button>
+</form>
+
+
+<form 
+  *ngIf="['administrativo', 'docente', 'estudiante', 'duplicado'].includes(selectedOption)" 
+  [formGroup]="consultaForm" 
+  (ngSubmit)="consultarTitular()"
+>
+  <input class="nombre" formControlName="nombre" placeholder="Nombre titular" required />
+  <input class="documento" formControlName="documento" placeholder="Documento titular" required/>
+  <button class="button1" type="submit">Consultar carnet titular</button>
+</form>

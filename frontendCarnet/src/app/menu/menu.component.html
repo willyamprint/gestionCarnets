@@ -1,0 +1,11 @@
+<div *ngIf="token != null" class="menu">
+
+    <p class="titulo" >Carnet UDI</p>
+    
+    <a class="carnet" *ngIf="rol == 'admin' && token != null" href="carnet">Carnets</a> <span *ngIf="(rol == 'admin')"> | </span>
+    <a class="registro" *ngIf="rol == 'admin' && token != null" href="registrar">Registrar Usuario</a> <span *ngIf="(rol == 'admin')"> | </span>
+    <a class="escaner" *ngIf="rol == 'admin' && token != null" href="escaner">Escanear Carnet</a> <span *ngIf="(rol == 'admin')"> | </span>
+
+    <button class="cerrar" *ngIf="(rol == 'admin' || rol == 'soporte') && token != null" type="button" (click)="logout()"> Cerrar sesión </button>
+
+</div>
