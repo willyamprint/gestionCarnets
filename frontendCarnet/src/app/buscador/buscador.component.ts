@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './buscador.component.css'
 })
 export class BuscadorComponent {
-  texto : string = ''; 
+  texto : string = '';
 
   @Output() buscar = new EventEmitter<string>();
 

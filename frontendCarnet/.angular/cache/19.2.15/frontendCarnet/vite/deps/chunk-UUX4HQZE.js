@@ -1,7 +1,7 @@
 import {
   DOCUMENT,
   isPlatformBrowser
-} from "./chunk-SBGYGQKB.js";
+} from "./chunk-BO3V2222.js";
 import {
   ApplicationRef,
   Attribute,
@@ -5120,4 +5120,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-SU3DGOYP.js.map
+//# sourceMappingURL=chunk-UUX4HQZE.js.map

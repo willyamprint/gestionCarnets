@@ -25,6 +25,7 @@
           <th> campus </th>
           <th> semestre </th>
           <th *ngIf="rol == 'admin'"> foto </th>
+          <th> estado foto </th>
           <th> nImpreso </th>
           <th> razon  </th>
           <th> ultimaFechaEntrega </th>
@@ -44,7 +45,16 @@
         <td> {{Carnets.titular?.campus_programa?.programa?.nombre}}</td>
         <td> {{Carnets.titular?.campus_programa?.campus?.nombre || Carnets.titular?.campus?.nombre}}</td>
         <td>{{Carnets.semestre}}</td>
-        <td *ngIf="rol == 'admin'"> {{Carnets.titular?.foto}} </td>
+
+        <td *ngIf="rol == 'admin'">
+          <ng-container *ngIf="Carnets.titular?.foto; else sinFoto">
+            <a [routerLink]="['/validarfoto', Carnets.titular?.id]">
+              {{ Carnets.titular?.foto }}
+            </a>
+          </ng-container>
+          <ng-template #sinFoto>NULL</ng-template>
+        </td>
+        <th>{{Carnets.titular?.estado_foto}}</th>
         <td>{{Carnets.nImpreso}}</td>
         <td>{{Carnets.razon}}</td>
         <td>{{Carnets.ultimaFechaEntrega}}</td>

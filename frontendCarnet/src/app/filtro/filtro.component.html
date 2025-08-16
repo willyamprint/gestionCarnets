@@ -20,11 +20,21 @@
   <!-- Filtro por Cargo -->
   <label for="cargo">Cargo:</label>
     <select id="cargo" [(ngModel)]="filtros.cargo">
-        <option [ngValue]="null">Todos</option>
+        <option [ngValue]="''">Todos</option>
         <option value="estudiante">Estudiante</option>
         <option value="docente">Docente</option>
         <option value="administrativo">Administrativo</option>
     </select>
+
+    <!-- Filtro por Estado de la Foto -->
+<label for="estado_foto">Estado de la Foto:</label>
+<select id="estado_foto" [(ngModel)]="filtros.estado_foto">
+  <option [ngValue]="''">Todos</option>
+  <option value="aprobada">Aprobada</option>
+  <option value="pendiente">Pendiente</option>
+  <option value="rechazada">Rechazada</option>
+</select>
+
     
   <!-- Botones -->
   <div class="filtro-buttons">

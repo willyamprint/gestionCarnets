@@ -82,5 +82,14 @@ export class CarnetService {
     if (filtros.cargo) params.cargo = filtros.cargo;
     return this.http.get(`${this.url}`, { ...options, params });
   }
-  
+
+  validarFoto(id: number, estado: string, token: string): Observable<any> {
+    let options = this.getHeader(token);
+    return this.http.put(`http://127.0.0.1:8000/api/validarfoto/${id}`, { estado_foto: estado }, options);
+  }
+
+  getFotoById(id: number, token: string | null) {
+      let options = this.getHeader(token);
+      return this.http.get(`http://127.0.0.1:8000/api/carnet/${id}`, options);
+  }
 }

@@ -16,7 +16,8 @@ export class FiltroComponent {
   filtros = {
     campus_id: null as number | null,
     programa_id: null as number | null,
-    cargo: '' as string
+    cargo: '' as string,
+    estado_foto: '' as string,
   };
 
   @Output() filtrosCambiados = new EventEmitter<any>();
@@ -26,7 +27,7 @@ export class FiltroComponent {
   }
 
   limpiar() {
-    this.filtros = { campus_id: null, programa_id: null, cargo: '' };
+    this.filtros = { campus_id: null, programa_id: null, cargo: '', estado_foto:''};
     this.filtrosCambiados.emit(this.filtros);
   }
 }

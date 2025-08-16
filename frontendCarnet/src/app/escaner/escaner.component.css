@@ -31,23 +31,6 @@
   outline: none;
 }
 
-.form button {
-  width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  background: linear-gradient(135deg, #028cfd, #026dc0);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-bottom: 15px;
-  transition: background 0.3s ease, transform 0.2s ease;
-}
-
-.form button:hover {
-  background: linear-gradient(135deg, #026dc0, #028cfd);
-  transform: translateY(-2px);
-}
 
 .form p {
   font-size: 15px;

@@ -7,6 +7,7 @@ import { SubirfotoComponent } from './subirfoto/subirfoto.component';
 import { CarnetitularComponent } from './carnetitular/carnetitular.component';
 import { RegistrarComponent } from './registrar/registrar.component';
 import { EscanerComponent } from './escaner/escaner.component';
+import { ValidarfotoComponent } from './validarfoto/validarfoto.component';
 
 export const routes: Routes = [
     {path: '', redirectTo: 'login', pathMatch:'full'},
@@ -17,5 +18,6 @@ export const routes: Routes = [
     {path: 'subirfoto', component: SubirfotoComponent},
     {path: 'carnetitular/:id', component: CarnetitularComponent},
     {path: 'registrar', component: RegistrarComponent},
-    {path: 'escaner', component: EscanerComponent}
+    {path: 'escaner', component: EscanerComponent},
+    {path: 'validarfoto/:id', component: ValidarfotoComponent},
 ];

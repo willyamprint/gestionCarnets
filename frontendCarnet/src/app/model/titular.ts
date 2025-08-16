@@ -10,6 +10,7 @@ export class Titular {
     documento?: BigInt | null | undefined;
     cargo?: string | null | undefined;
     foto?: string | null | undefined;
+    estado_foto?: string | null | undefined;
     celular?: bigint | null | undefined;
     programa_id?: number | null | undefined;
     campus_id?: number | null | undefined;
@@ -19,7 +20,7 @@ export class Titular {
     campus_programa?:CampusPrograma;
     
 
-    constructor(id?:number, nombre?: string, apellido?: string, documento?: bigint, cargo?:string, foto?:string,
+    constructor(id?:number, nombre?: string, apellido?: string, documento?: bigint, cargo?:string, foto?:string, estado_foto?: string,
     celular?: bigint, programa_id?:number, campus_is?: number, user_id?: number){
         this.id = id;
         this.nombre = nombre;
@@ -27,6 +28,7 @@ export class Titular {
         this.documento = documento;
         this.cargo = cargo;
         this.foto = foto,
+        this.estado_foto = estado_foto;
         this.celular = celular;
         this.programa_id = programa_id;
         this.campus_id = campus_is;

@@ -1,0 +1,25 @@
+<div class="contenedor-fotos">
+  <div class="tarjeta-foto" *ngFor="let carnet of Carnets">
+    <img 
+      *ngIf="carnet.foto_url" 
+      [src]="carnet.foto_url" 
+      alt="Foto del titular" 
+      class="foto-titular"
+    />
+  <p *ngIf="!carnet.foto_url">Sin foto</p>
+    <h3>{{ carnet.titular?.nombre }} {{ carnet.titular?.apellido }}</h3>
+    <p><strong>Documento:</strong> {{ carnet.titular?.documento }}</p>
+    <p><strong>Estado:</strong> {{ carnet.titular?.estado_foto }}</p>
+    <div class="acciones">
+      <button class="btn-aprobar" (click)="validarFoto(carnet.titular?.id, 'aprobada')">
+        Aprobar
+      </button>
+      <button class="btn-rechazar" (click)="validarFoto(carnet.titular?.id, 'rechazada')">
+        Rechazar
+      </button>
+    </div>
+  </div>
+</div>
+
+
+  

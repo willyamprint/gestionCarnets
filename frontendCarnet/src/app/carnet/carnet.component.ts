@@ -96,7 +96,8 @@ export class CarnetComponent {
       c.semestre?.toString().includes(terminoNormalizado) ||
       c.nImpreso?.toString().includes(terminoNormalizado) ||
       c.razon?.toLowerCase().includes(terminoNormalizado) ||
-      c.estado?.toLowerCase().includes(terminoNormalizado)
+      c.estado?.toLowerCase().includes(terminoNormalizado) 
+
     );
   }
 
@@ -104,7 +105,10 @@ export class CarnetComponent {
   this.listaFiltrada = this.listaCarnets.filter(c => {
     return (!filtros.campus_id || c.titular?.campus?.id === filtros.campus_id || c.titular?.campus_programa?.campus?.id === filtros.campus_id) &&
           (!filtros.programa_id || c.titular?.campus_programa?.programa?.id === filtros.programa_id) &&
-          (!filtros.cargo || c.titular?.cargo?.toLowerCase() === filtros.cargo.toLowerCase());
+          (!filtros.cargo || c.titular?.cargo?.toLowerCase() === filtros.cargo.toLowerCase()) &&
+          (!filtros.estado_foto || 
+              c.titular?.estado_foto?.toLowerCase() === filtros.estado_foto.toLowerCase());
+
   });
 }
   extraerListas(): void {
@@ -118,8 +122,6 @@ export class CarnetComponent {
     const titular = carnet.titular;
 
     console.log('Carnet:', carnet);
-    // console.log('Campus:', titular?.campus_programa?.campus);
-    // console.log('Programa:', titular?.campus_programa?.programa);
 
     const campus = titular?.campus_programa?.campus;
     if (campus?.id && !campusIds.has(campus.id)) {

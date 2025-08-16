@@ -18,37 +18,50 @@ export class EscanerComponent {
   documento: string = '';
   titular: any = null;
   mensaje: string = '';
+  procesando: boolean = false; 
 
-  constructor(private carnetService: CarnetService, private router : Router) {}
+  constructor(private carnetService: CarnetService, private router: Router) {}
 
-   buscarTitular() {
-    if (!this.documento) return;
+  buscarTitular() {
+    if (!this.documento || this.procesando) return;
+
+    this.procesando = true; 
 
     this.carnetService.buscarPorDocumento(this.documento, this.token).subscribe({
       next: (res) => {
         this.titular = res.titular;
-        this.mensaje = '';
+        this.marcarImpreso();
       },
       error: (err) => {
         this.titular = null;
         this.mensaje = err.error.message || 'Error buscando el titular';
+        this.resetFlujo();
       }
     });
   }
 
   marcarImpreso() {
-    if (!this.documento) return;
-
     this.carnetService.marcarImpreso(this.documento, this.token).subscribe({
       next: (res) => {
         this.mensaje = res.message;
-        this.titular.estado_carnet = 'Impreso';
-        this.router.navigate(['carnet']);
+        if (this.titular) {
+          this.titular.estado_carnet = 'Impreso';
+        }
+        this.resetFlujo();
       },
       error: (err) => {
         this.mensaje = err.error.message || 'Error actualizando el carnet';
+        this.resetFlujo();
       }
     });
+  }
+
+  private resetFlujo() {
+    setTimeout(() => {
+      this.documento = '';     
+      this.titular = null;  
+      this.procesando = false; 
+    }, 16); 
   }
 }
 
